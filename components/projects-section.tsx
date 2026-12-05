@@ -3,7 +3,53 @@
 import { ArrowUpRight } from "lucide-react"
 import { Reveal } from "./reveal"
 
-const projects = [
+type Project = {
+  title: string
+  year: string
+  role: string
+  description: string
+  tech: string[]
+  link?: string
+  accent: string
+}
+
+const projects: Project[] = [
+  {
+    title: "Quran Video Studio",
+    year: "2026",
+    role: "Solo Developer",
+    description:
+      "Pick a surah and a range of ayahs and get a finished video back. It pulls the Arabic text, translation, recitation and a short tafsir for each ayah, generates an image of its meaning with Gemini, animates it for exactly the length of the recitation, renders with FFmpeg and uploads to YouTube, Facebook and Instagram.",
+    tech: ["Node.js", "Express", "Gemini", "FFmpeg", "YouTube API", "Meta Graph API", "Chrome Extension"],
+    accent: "from-stone-100 to-slate-200",
+  },
+  {
+    title: "BitBuilder",
+    year: "2026",
+    role: "Solo Developer",
+    description:
+      "Desktop app that finds local businesses on Google Maps and builds them a website: a landing page or a full online store with cart, cash-on-delivery checkout, WhatsApp orders and an admin dashboard, each with its own Neon database, deployed to Vercel. English and Arabic (RTL) interface.",
+    tech: ["Tauri", "Rust", "React", "TypeScript", "Gemini", "Google Maps API", "Prisma", "Neon", "Vercel"],
+    accent: "from-slate-100 to-zinc-200",
+  },
+  {
+    title: "DevAgent",
+    year: "2026",
+    role: "Solo Developer",
+    description:
+      "Paste an Instagram or Facebook business page and get a Next.js store back. A browser extension collects the page's name, logo, phone number and product photos; the owner checks names and prices, and every product gets a Buy button that opens WhatsApp with the order ready to send.",
+    tech: ["Node.js", "Chrome Extension", "Next.js", "Tailwind"],
+    accent: "from-zinc-100 to-slate-200",
+  },
+  {
+    title: "MotionForge",
+    year: "2026",
+    role: "Hackathon Project",
+    description:
+      "Turns a script, a voice note or a talking-head video into a motion-graphics MP4 with word-by-word captions, music and sound effects timed to the animation. Speech is transcribed locally with Whisper, scenes are planned with Gemini, and a timeline editor lets you fix anything before rendering again.",
+    tech: ["Python", "PySide6", "Whisper", "Gemini", "FastAPI", "Next.js", "Prisma"],
+    accent: "from-neutral-100 to-slate-200",
+  },
   {
     title: "ProClimaTechnique",
     year: "2026",
@@ -86,7 +132,7 @@ const projects = [
   },
 ]
 
-function ProjectPreview({ project }: { project: (typeof projects)[number] }) {
+function ProjectPreview({ project }: { project: Project }) {
   return (
     <div
       className={`relative aspect-[16/10] bg-gradient-to-br ${project.accent} overflow-hidden`}
@@ -138,13 +184,20 @@ export function ProjectsSection() {
         </div>
 
         <div className="space-y-12 md:space-y-16">
-          {projects.map((project, index) => (
+          {projects.map((project, index) => {
+            const Card = project.link ? "a" : "div"
+            const linkProps = project.link
+              ? {
+                  href: project.link,
+                  target: "_blank",
+                  rel: "noopener noreferrer",
+                  "aria-label": `Open ${project.title}`,
+                }
+              : {}
+            return (
             <Reveal key={project.title} delay={index % 2 === 0 ? 0 : 120}>
-              <a
-                href={project.link}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`Open ${project.title}`}
+              <Card
+                {...linkProps}
                 className="group block bg-card border border-[#EEEEEE] rounded-2xl overflow-hidden transition-all duration-500 hover:shadow-soft-hover hover:-translate-y-1 hover:border-[#E2E2E2]"
               >
                 <div className="overflow-hidden">
@@ -168,9 +221,11 @@ export function ProjectsSection() {
                         {project.role}
                       </div>
                     </div>
-                    <div className="w-11 h-11 rounded-full border border-[#EEEEEE] flex items-center justify-center text-muted-foreground group-hover:text-foreground group-hover:bg-secondary shrink-0 transition-all duration-300 group-hover:scale-110">
-                      <ArrowUpRight className="w-4.5 h-4.5" />
-                    </div>
+                    {project.link && (
+                      <div className="w-11 h-11 rounded-full border border-[#EEEEEE] flex items-center justify-center text-muted-foreground group-hover:text-foreground group-hover:bg-secondary shrink-0 transition-all duration-300 group-hover:scale-110">
+                        <ArrowUpRight className="w-4.5 h-4.5" />
+                      </div>
+                    )}
                   </div>
 
                   <p className="text-muted-foreground leading-relaxed max-w-2xl mb-6">
@@ -188,9 +243,10 @@ export function ProjectsSection() {
                     ))}
                   </div>
                 </div>
-              </a>
+              </Card>
             </Reveal>
-          ))}
+            )
+          })}
         </div>
       </div>
     </section>
