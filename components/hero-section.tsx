@@ -2,11 +2,12 @@
 
 import { useEffect, useState } from "react"
 import { Button } from "@/components/ui/button"
-import { ArrowRight, Download, ArrowDown, Github, Linkedin, Mail } from "lucide-react"
+import { ArrowRight, Download, ArrowDown, Github, Linkedin, Facebook, Mail } from "lucide-react"
 
 const quickLinks = [
   { icon: Github, label: "GitHub", href: "https://github.com/HediChouaieb" },
   { icon: Linkedin, label: "LinkedIn", href: "https://www.linkedin.com/in/hadichouaieb/" },
+  { icon: Facebook, label: "Facebook", href: "https://www.facebook.com/hadi.chouaieb/" },
   { icon: Mail, label: "Email", href: "mailto:hadichouaieb20@gmail.com" },
 ]
 
