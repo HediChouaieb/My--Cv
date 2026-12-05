@@ -10,7 +10,7 @@ export function ChannelPreview({ channel, accentRing }: { channel: Channel; acce
 
   return (
     <div className="flex h-full flex-col">
-      <div className="flex items-center gap-2 px-6 pt-6 text-xs text-white/45">
+      <div className="flex items-center gap-2 px-6 pt-6 text-xs text-muted-foreground">
         <span className="relative flex h-2 w-2">
           <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-red-500 opacity-60" />
           <span className="relative inline-flex h-2 w-2 rounded-full bg-red-500" />
@@ -27,7 +27,7 @@ export function ChannelPreview({ channel, accentRing }: { channel: Channel; acce
             <div
               key={short.id}
               className={cn(
-                "relative shrink-0 overflow-hidden rounded-[1.6rem] border border-white/10 bg-black shadow-2xl shadow-black/60 ring-1 transition-all duration-500",
+                "relative shrink-0 overflow-hidden rounded-[1.6rem] border border-white/10 bg-black shadow-xl shadow-black/20 ring-1 transition-all duration-500",
                 accentRing,
                 isCenter
                   ? "z-10 w-[38%] max-w-[210px]"
@@ -84,13 +84,13 @@ export function ChannelPreview({ channel, accentRing }: { channel: Channel; acce
         href={channel.url}
         target="_blank"
         rel="noopener noreferrer"
-        className="group/ch mx-4 mb-4 flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.04] p-3 backdrop-blur transition-colors hover:bg-white/[0.08] sm:mx-6 sm:mb-6"
+        className="group/ch mx-4 mb-4 flex items-center gap-3 rounded-2xl border border-[#EEEEEE] bg-white/80 p-3 shadow-soft backdrop-blur transition-colors hover:bg-white sm:mx-6 sm:mb-6"
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={channel.avatar} alt="" className="h-11 w-11 rounded-full border border-white/10 object-cover" />
+        <img src={channel.avatar} alt="" className="h-11 w-11 rounded-full border border-[#EEEEEE] object-cover" />
         <div className="min-w-0 flex-1">
-          <div className="truncate text-sm font-semibold text-white">{channel.name}</div>
-          <div className="truncate text-xs text-white/45">{channel.handle}</div>
+          <div className="truncate text-sm font-semibold text-foreground">{channel.name}</div>
+          <div className="truncate text-xs text-muted-foreground">{channel.handle}</div>
         </div>
         <span className="flex shrink-0 items-center gap-1.5 rounded-full bg-[#FF0033] px-3 py-1.5 text-xs font-semibold text-white">
           <Youtube className="h-3.5 w-3.5" />

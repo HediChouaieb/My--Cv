@@ -15,7 +15,7 @@ function useCycle(length: number, ms: number) {
 
 function WindowChrome({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <div className="overflow-hidden rounded-2xl border border-white/10 bg-[#111113] shadow-2xl shadow-black/60">
+    <div className="overflow-hidden rounded-2xl border border-white/10 bg-[#111113] shadow-xl shadow-black/15">
       <div className="flex h-9 items-center gap-1.5 border-b border-white/5 bg-white/[0.03] px-4">
         <span className="h-2.5 w-2.5 rounded-full bg-[#FF5F57]/80" />
         <span className="h-2.5 w-2.5 rounded-full bg-[#FEBC2E]/80" />
@@ -169,7 +169,7 @@ export function DevAgentMock() {
   return (
     <div className="flex h-full items-center justify-center gap-3 p-5 sm:gap-5 sm:p-8">
       {/* Instagram page */}
-      <div className="w-[42%] max-w-[200px] overflow-hidden rounded-2xl border border-white/10 bg-[#111113] p-3 shadow-2xl shadow-black/60">
+      <div className="w-[42%] max-w-[200px] overflow-hidden rounded-2xl border border-white/10 bg-[#111113] p-3 shadow-xl shadow-black/15">
         <div className="mb-3 flex items-center gap-2">
           <div className="h-8 w-8 rounded-full bg-gradient-to-tr from-amber-400 via-pink-500 to-purple-600 p-[2px]">
             <div className="h-full w-full rounded-full bg-[#111113]" />
@@ -196,14 +196,14 @@ export function DevAgentMock() {
 
       {/* Flow */}
       <div className="flex flex-col items-center gap-1.5">
-        <div className="relative h-px w-10 overflow-hidden bg-white/10 sm:w-16">
-          <span className="absolute inset-y-0 w-1/2 animate-[slide_1.6s_ease-in-out_infinite] bg-gradient-to-r from-transparent via-lime-300 to-transparent" />
+        <div className="relative h-px w-10 overflow-hidden bg-black/10 sm:w-16">
+          <span className="absolute inset-y-0 w-1/2 animate-[slide_1.6s_ease-in-out_infinite] bg-gradient-to-r from-transparent via-lime-500 to-transparent" />
         </div>
-        <span className="font-mono text-[9px] tracking-wider text-lime-300/70">BUILD</span>
+        <span className="font-mono text-[9px] tracking-wider text-lime-700">BUILD</span>
       </div>
 
       {/* Generated store */}
-      <div className="w-[46%] max-w-[230px] overflow-hidden rounded-2xl border border-white/10 bg-white shadow-2xl shadow-black/60">
+      <div className="w-[46%] max-w-[230px] overflow-hidden rounded-2xl border border-[#EEEEEE] bg-white shadow-xl shadow-black/15">
         <div className="flex items-center justify-between border-b border-black/5 px-3 py-2">
           <span className="text-[11px] font-bold text-black">Ma Boutique</span>
           <span className="hidden text-[9px] text-black/40 sm:inline">Shop · About</span>
